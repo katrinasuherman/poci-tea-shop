@@ -37,7 +37,7 @@ const UNDER=P(S([[358,650],[348,660,338,668,332,690],[340,740,346,770,344,790],[
 const SHORTS=P(S([[334,830],[326,850,320,880,320,955],[350,965,380,960,395,950]]),'#fff4ee',{})+both(lace(321,394,()=>953,6,13));
 const ARMS=both(skin(ARM)+skin(HAND)+line('M256 882q14 7 28 3',2.2,'#a9664a',.6)+line('M276 780q12 8 24 4',2,'#a9664a',.4));
 
-const img=(n,h)=>`<image href="${n}.webp${/^(bob|brown)/.test(n)?'?v=11':''}" width="790" height="${h}"/>`;
+const img=(n,h)=>`<image href="${n}.webp${/^(sleek|brown|faceopen)/.test(n)?'?v=12':''}" width="790" height="${h}"/>`;
 
 const photo=(n,x,y,w,h)=>`<image href="${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
 
@@ -68,10 +68,10 @@ const BOWS='<image href="bows.webp?v=11" width="790" height="480"/>';
 const ACC={bows:{name:'White bows',box:'0 0 340 220',art:`<svg x="0" y="20" width="140" height="170" viewBox="94 125 155 165">${BOWS}</svg><svg x="145" y="0" width="195" height="215" viewBox="525 92 190 210">${BOWS}</svg>`,on:l=>l.bows??l.hair?.[0]!=='braids'},glasses:{name:'Silver glasses',box:'140 320 540 180',art:GLASSES,on:l=>l.glasses??true}};
 // Hair: what hangs behind her, and her face with the hair that falls over it
 const EARS='<image href="ears.webp" y="240" width="790" height="210"/>';
-const HAIR={bob:[()=>img('bobback',600),()=>img('face',1053)+img('bobfront',600)+EARS],
+const HAIR={sleek:[()=>img('sleekback',620),()=>img('faceopen',1053)+img('sleekfront',620)+EARS],
 brown:[()=>img('brownback',1190),()=>img('face',1053)+img('brownfront',1190)+EARS],
 braids:[()=>`<g transform="translate(0 440) scale(1 .78) translate(0 -440)">${img('braids',1300)}</g>`,()=>img('head',1053)]};
-W.hair=[['bob','Brown bob','70 -10 666 640'],['brown','Long brown','40 -20 726 1210'],['braids','Black braids','40 -20 726 1210']].map(([id,name,box])=>({id,name,box,colors:[['Original','#000']],d:()=>HAIR[id][0]()+HAIR[id][1]()}));
+W.hair=[['sleek','Sleek black bob','70 -10 666 640'],['brown','Long brown','40 -20 726 1210'],['braids','Black braids','40 -20 726 1210']].map(([id,name,box])=>({id,name,box,colors:[['Original','#000']],d:()=>HAIR[id][0]()+HAIR[id][1]()}));
 
 const garment=(cat,id,i)=>{const g=W[cat].find(g=>g.id===id);return g.d((g.colors[i]||g.colors[0])[1])};
 function dollSVG(l,ch){const on=c=>l[c]?`<g class="${ch===c||ch==='all'?'in':''}">${drop(garment(c,...l[c]))}</g>`:'';
@@ -79,7 +79,7 @@ function dollSVG(l,ch){const on=c=>l[c]?`<g class="${ch===c||ch==='all'?'in':''}
  const bare=l.top&&W.top.find(g=>g.id===l.top[0]).bare;
  const over=l.bottom&&W.bottom.find(g=>g.id===l.bottom[0]).over,arms=l.top?.[0]==='own'?'':ARMS;
  const BODY_W=.88,BODY_H=.76;
- const [behind,front]=HAIR[l.hair?.[0]]||HAIR.bob;
+ const [behind,front]=HAIR[l.hair?.[0]]||HAIR.sleek;
  return behind()+`<g transform="translate(398 545) scale(${BODY_W} ${BODY_H}) translate(-398 -545)">${BODY+(bare?SHORTS:UNDER)+on('shoes')+(over?arms+on('bottom')+on('top'):on('bottom')+(bare?on('top')+arms:arms+on('top')))}</g>`+front()+(ACC.bows.on(l)?BOWS:'')+(ACC.glasses.on(l)?GLASSES:'')}
 // shared gradients and prints live once in the page
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS()}</svg>`);
