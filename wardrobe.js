@@ -63,7 +63,7 @@ shoes:[
 {id:'lacesock',name:'Lace socks and Mary Janes',box:'285 1215 226 420',colors:[['Original','#1c1a1c']],d:()=>both(photo('maryjane',290,1220,120,405))},
 ]};
 // Hair: what hangs behind her, and her face with the hair that falls over it
-const HAIR={brown:[()=>img('brownback',1190),()=>img('face',1053)+img('brownfront',1190)],
+const HAIR={brown:[()=>img('brownback',1190),()=>img('face',1053)+img('brownfront',1190)+'<image href="ears.webp" y="240" width="790" height="210"/>'],
 braids:[()=>`<g transform="translate(0 440) scale(1 .78) translate(0 -440)">${img('braids',1300)}</g>`,()=>img('head',1053)]};
 W.hair=[['brown','Long brown with bows','40 -20 726 1210'],['braids','Black braids','40 -20 726 1210']].map(([id,name,box])=>({id,name,box,colors:[['Original','#000']],d:()=>HAIR[id][0]()+HAIR[id][1]()}));
 
