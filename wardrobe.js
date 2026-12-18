@@ -63,7 +63,7 @@ shoes:[
 {id:'lacesock',name:'Lace socks and Mary Janes',box:'285 1215 226 420',colors:[['Original','#1c1a1c']],d:()=>both(photo('maryjane',290,1220,120,405))},
 ]};
 // She wears her glasses unless a look says glasses:false
-const GLASSES='<image href="glasses.webp?v=9" x="150" y="340" width="520" height="180"/>';
+const GLASSES='<image href="glasses.webp?v=10" x="150" y="340" width="520" height="180"/>';
 // Hair: what hangs behind her, and her face with the hair that falls over it
 const HAIR={brown:[()=>img('brownback',1190),()=>img('face',1053)+img('brownfront',1190)+'<image href="ears.webp" y="240" width="790" height="210"/>'],
 braids:[()=>`<g transform="translate(0 440) scale(1 .78) translate(0 -440)">${img('braids',1300)}</g>`,()=>img('head',1053)]};
