@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Poci Tea Shop</title>
-<meta name="claude:search" content="A doll dress-up website set in a tea house. A doll with long black braids stands on a wooden veranda in front of a summer garden with paper lanterns, a tea tray and a cat, while you mix dresses, tops, bottoms and shoes, change colors, shuffle outfits and save looks to a lookbook. A paper-doll style fashion game.">
+<meta name="claude:search" content="A doll dress-up website set in a tea house. A doll with long black braids stands on a wooden veranda in front of a summer garden with paper lanterns, a tea tray and a cat, while you mix photographed dresses, tops, skirts and shoes, shuffle outfits and save looks to a lookbook. A paper-doll style fashion game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
@@ -43,13 +43,12 @@ main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-temp
 #sw{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:48px}#sw p{margin:0 6px 0 0;font-weight:500}
 #sw button{width:44px;padding:0;border-radius:50%;background:var(--c);border:3px solid var(--closet);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent)}
 #sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
-#rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;flex:1 0 auto}
+#rail{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(230px,min(350px,calc((100vh - 276px)/2)));align-content:start;gap:14px;flex:1 0 auto}
 .item{padding:0 0 10px;border-radius:10px;min-height:0;border:1px solid var(--line);display:flex;flex-direction:column;text-align:center;line-height:1.2;font-size:15px;background:var(--card)}
 .item .pic{flex:1;width:100%;display:grid;align-items:center;background:var(--shelf);border-radius:9px 9px 0 0;margin-bottom:9px;padding:8px}
 .item svg{width:100%;height:100%;min-height:150px;max-height:270px}
 .item[aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}
-@media(max-width:1000px){#rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){main{display:block;height:auto;max-height:none}#room{height:min(82vh,680px)}#acts{gap:6px;padding:10px 8px}#acts button{padding:8px 11px;font-size:15px}#closet{overflow:visible;border-left:0;border-top:10px solid var(--wood)}#rail{gap:10px}.item{font-size:14px}.item svg{height:104px}}
+@media(max-width:640px){main{display:block;height:auto;max-height:none}#room{height:min(82vh,680px)}#acts{gap:6px;padding:10px 8px}#acts button{padding:8px 11px;font-size:15px}#closet{overflow:visible;border-left:0;border-top:10px solid var(--wood)}#rail{gap:10px;grid-auto-rows:200px}.item .pic{min-height:0}.item{font-size:14px}.item svg{height:100%;min-height:0}}
 </style>
 <section id="closet" aria-label="Wardrobe">
 <div id="tabs" role="tablist"></div><div id="sw"></div><div id="rail"></div>
@@ -71,17 +70,17 @@ footer{background:var(--wood);color:#f6f1e4;padding:22px max(16px,4vw)}footer p{
 <script>
 {
 const $=s=>document.querySelector(s),cats={top:'Tops and dresses',bottom:'Bottoms',shoes:'Shoes'};
-const ready=[['Garden ribbon',{top:['sun',0],bottom:null,shoes:['slouch',0]}],['Ballet lace',{top:['crop',0],bottom:['laceskirt',0],shoes:['ballet',2]}],['Pink nap',{top:['pink',0],bottom:null,shoes:['frill',0]}],['Polka and denim',{top:['polka',0],bottom:['jeans',1],shoes:['sneaker',0]}],['White lace',{top:['lace',0],bottom:['denim',0],shoes:['lacesock',0]}],['Cat dress day',{top:['own',0],bottom:['tulle',0],shoes:['mary',0]}],['Picnic',{top:['blouse',0],bottom:['pleat',0],shoes:['mary',1]}],['Rainy Tuesday',{top:['stripe',0],bottom:['jeans',0],shoes:['wellies',0]}],['Recital',{top:['cami',1],bottom:['tulle',1],shoes:['ballet',0]}]];
+const ready=[['Garden ribbon',{top:['sun',0],bottom:null,shoes:['slouch',0]}],['Ballet lace',{top:['crop',0],bottom:['laceskirt',0],shoes:['frill',0]}],['Pink nap',{top:['pink',0],bottom:null,shoes:['lacesock',0]}],['Polka walk',{top:['polka',0],bottom:null,shoes:['sneaker',0]}],['White lace',{top:['lace',0],bottom:['denim',0],shoes:['lacesock',0]}],['Cat dress day',{top:['own',0],bottom:null,shoes:['sneaker',0]}],['Crop and denim',{top:['crop',0],bottom:['denim',0],shoes:['sneaker',0]}]];
 let look=JSON.parse(JSON.stringify(ready[0][1])),cat='top',past=[],saved=[];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const ok=l=>l&&Object.keys(cats).every(c=>l[c]===null||(Array.isArray(l[c])&&W[c].some(g=>g.id===l[c][0])));
-{const s=get('bb-saved',[]);if(Array.isArray(s))saved=s.filter(x=>ok(x.look));const l=get('bb-look3',null);if(ok(l))look=l}
+const fit=l=>{if(!l||typeof l!=='object')return null;const n={};for(const c in cats)n[c]=Array.isArray(l[c])&&W[c].some(g=>g.id===l[c][0])?[l[c][0],0]:null;return Object.values(n).some(Boolean)?n:null};
+{const s=get('bb-saved',[]);if(Array.isArray(s))saved=s.map(x=>({n:x?.n,look:fit(x?.look)})).filter(x=>x.look);look=fit(get('bb-look3',null))||look}
 const copy=o=>JSON.parse(JSON.stringify(o)),item=(c,id)=>W[c].find(g=>g.id===id);
 function draw(ch){
  $('#doll').innerHTML=dollSVG(look,ch);
  $('#tabs').innerHTML=Object.entries(cats).map(([c,n])=>`<button role="tab" id="tab-${c}" data-c="${c}" aria-selected="${c===cat}">${n}</button>`).join('');
  const on=look[cat],g=on&&item(cat,on[0]);
- $('#sw').innerHTML=!g?'<p>Pick something to wear</p>':g.colors.length<2?`<p>${g.name}, cut from a photo</p>`:`<p>${g.name}</p>`+g.colors.map((c,i)=>`<button data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on[1]}"></button>`).join('');
+ $('#sw').innerHTML=!g?'<p>Pick something to wear</p>':g.colors.length<2?`<p>${g.name}</p>`:`<p>${g.name}</p>`+g.colors.map((c,i)=>`<button data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on[1]}"></button>`).join('');
  $('#rail').innerHTML=W[cat].map(g=>{const w=on&&on[0]===g.id;return `<button class="item" data-id="${g.id}" aria-pressed="${!!w}"><span class="pic"><svg viewBox="${g.box}" aria-hidden="true">${garment(cat,g.id,w?on[1]:0)}</svg></span>${g.name}</button>`}).join('');
  $('#undo').disabled=!past.length;put('bb-look3',look);
 }
@@ -95,7 +94,7 @@ $('#sw').onclick=e=>{const b=e.target.closest('button');if(b){const n=copy(look)
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b){const n=copy(look),id=b.dataset.id;n[cat]=look[cat]?.[0]===id?null:[id,0];wear(n,cat);refocus(`#rail [data-id="${id}"]`)}};
 $('#undo').onclick=()=>{look=past.pop();draw()};
 $('#bare').onclick=()=>wear({top:null,bottom:null,shoes:null});
-$('#mix').onclick=()=>{const n={},r=a=>Math.floor(Math.random()*a.length);for(const c in cats){const g=W[c][r(W[c])];n[c]=[g.id,r(g.colors)]}wear(n,'all')};
+$('#mix').onclick=()=>{const n={},r=a=>Math.floor(Math.random()*a.length);for(const c in cats){const g=W[c][r(W[c])];n[c]=[g.id,r(g.colors)]}if(item('top',n.top[0]).dress)n.bottom=null;wear(n,'all')};
 $('#save').onclick=()=>{saved.push({n:Math.max(0,...saved.map(s=>+s.n||0))+1,look:copy(look)});put('bb-saved',saved);book();say('Saved to your lookbook')};
 $('#looks').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){saved.splice(+b.dataset.d,1);put('bb-saved',saved);book()}else{const k=+b.dataset.k;wear(copy(k<ready.length?ready[k][1]:saved[k-ready.length].look),'all');$('#room').scrollIntoView({block:'center'})}};
 draw();book();
