@@ -62,12 +62,18 @@ shoes:[
 
 {id:'lacesock',name:'Lace socks and Mary Janes',box:'285 1215 226 420',colors:[['Original','#1c1a1c']],d:()=>both(photo('maryjane',290,1220,120,405))},
 ]};
+// Hair: what hangs behind her, and her face with the hair that falls over it
+const HAIR={brown:[()=>img('brownback',1190),()=>img('face',1053)+img('brownfront',1190)],
+braids:[()=>`<g transform="translate(0 440) scale(1 .78) translate(0 -440)">${img('braids',1300)}</g>`,()=>img('head',1053)]};
+W.hair=[['brown','Long brown with bows','40 -20 726 1210'],['braids','Black braids','40 -20 726 1210']].map(([id,name,box])=>({id,name,box,colors:[['Original','#000']],d:()=>HAIR[id][0]()+HAIR[id][1]()}));
+
 const garment=(cat,id,i)=>{const g=W[cat].find(g=>g.id===id);return g.d((g.colors[i]||g.colors[0])[1])};
 function dollSVG(l,ch){const on=c=>l[c]?`<g class="${ch===c||ch==='all'?'in':''}">${drop(garment(c,...l[c]))}</g>`:'';
  // Body and clothes shrink together towards the neck, so every outfit still fits. Change BODY_W / BODY_H to resize her.
  const bare=l.top&&W.top.find(g=>g.id===l.top[0]).bare;
  const over=l.bottom&&W.bottom.find(g=>g.id===l.bottom[0]).over,arms=l.top?.[0]==='own'?'':ARMS;
  const BODY_W=.88,BODY_H=.76;
- return `<g transform="translate(0 440) scale(1 .78) translate(0 -440)">${img('braids',1300)}</g><g transform="translate(398 545) scale(${BODY_W} ${BODY_H}) translate(-398 -545)">${BODY+(bare?SHORTS:UNDER)+on('shoes')+(over?arms+on('bottom')+on('top'):on('bottom')+(bare?on('top')+arms:arms+on('top')))}</g>`+img('head',1053)}
+ const [behind,front]=HAIR[l.hair?.[0]]||HAIR.brown;
+ return behind()+`<g transform="translate(398 545) scale(${BODY_W} ${BODY_H}) translate(-398 -545)">${BODY+(bare?SHORTS:UNDER)+on('shoes')+(over?arms+on('bottom')+on('top'):on('bottom')+(bare?on('top')+arms:arms+on('top')))}</g>`+front()}
 // shared gradients and prints live once in the page
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS()}</svg>`);
