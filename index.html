@@ -67,7 +67,7 @@ footer{background:var(--wood);color:#f6f1e4;padding:22px max(16px,4vw)}footer p{
 <section id="lookbook"><h2>Lookbook</h2><p>Tap a look to put it on her. Looks you save stay in this browser.</p><div id="looks"></div></section>
 <footer><p>Poci Tea Shop. Stay for tea, try everything on.</p></footer>
 <p id="say" role="status"></p>
-<script src="wardrobe.js?v=8"></script>
+<script src="wardrobe.js?v=9"></script>
 <script>
 {
 const $=s=>document.querySelector(s),cats={top:'Tops and dresses',bottom:'Bottoms',shoes:'Shoes',hair:'Hair'};
@@ -82,7 +82,7 @@ function draw(ch){
  $('#tabs').innerHTML=Object.entries(cats).map(([c,n])=>`<button role="tab" id="tab-${c}" data-c="${c}" aria-selected="${c===cat}">${n}</button>`).join('');
  const on=look[cat],g=on&&item(cat,on[0]);
  $('#sw').innerHTML=!g?'<p>Pick something to wear</p>':g.colors.length<2?`<p>${g.name}</p>`:`<p>${g.name}</p>`+g.colors.map((c,i)=>`<button data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on[1]}"></button>`).join('');
- $('#rail').innerHTML=W[cat].map(g=>{const w=on&&on[0]===g.id;return `<button class="item" data-id="${g.id}" aria-pressed="${!!w}"><span class="pic"><svg viewBox="${g.box}" aria-hidden="true">${garment(cat,g.id,w?on[1]:0)}</svg></span>${g.name}</button>`}).join('')+(cat==='hair'?`<button class="item" data-id="glasses" aria-pressed="${look.glasses!==false}"><span class="pic"><svg viewBox="140 260 540 220" aria-hidden="true">${GLASSES}</svg></span>Silver glasses</button>`:'');
+ $('#rail').innerHTML=W[cat].map(g=>{const w=on&&on[0]===g.id;return `<button class="item" data-id="${g.id}" aria-pressed="${!!w}"><span class="pic"><svg viewBox="${g.box}" aria-hidden="true">${garment(cat,g.id,w?on[1]:0)}</svg></span>${g.name}</button>`}).join('')+(cat==='hair'?`<button class="item" data-id="glasses" aria-pressed="${look.glasses!==false}"><span class="pic"><svg viewBox="140 320 540 220" aria-hidden="true">${GLASSES}</svg></span>Silver glasses</button>`:'');
  $('#undo').disabled=!past.length;put('bb-look3',look);
 }
 function wear(n,ch){past.push(copy(look));if(past.length>50)past.shift();look=n;draw(ch)}
