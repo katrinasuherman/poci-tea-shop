@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Poci Tea Shop</title>
-<meta name="claude:search" content="A doll dress-up website set in a tea house. A doll with long brown hair and bows or black braids stands on a wooden veranda in front of a summer garden with paper lanterns, a tea tray and a cat, while you mix photographed dresses, tops, skirts and shoes, shuffle outfits and save looks to a lookbook. A paper-doll style fashion game.">
+<meta name="claude:search" content="A doll dress-up website set in a tea house. A doll with a brown bob, long hair or black braids, with bows and glasses to add, stands on a wooden veranda in front of a summer garden with paper lanterns, a tea tray and a cat, while you mix photographed dresses, tops, skirts and shoes, shuffle outfits and save looks to a lookbook. A paper-doll style fashion game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
@@ -48,8 +48,8 @@ main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-temp
 .item .pic{flex:1;width:100%;display:grid;align-items:center;background:var(--shelf);border-radius:9px 9px 0 0;margin-bottom:9px;padding:8px}
 .item svg{width:100%;height:100%;min-height:150px;max-height:270px}
 .item[aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}
-@media(max-width:1180px){#tabs{gap:2px;flex-wrap:nowrap;justify-content:space-between}#tabs button{padding:8px min(1.2vw,12px);font-size:clamp(14px,1.55vw,17px);white-space:nowrap}}
-@media(max-width:640px){#tabs button{padding:8px 6px;font-size:14px}main{display:block;height:auto;max-height:none}#room{height:min(82vh,680px)}#acts{gap:6px;padding:10px 8px}#acts button{padding:8px 11px;font-size:15px}#closet{overflow:visible;border-left:0;border-top:10px solid var(--wood)}#rail{gap:10px;grid-auto-rows:200px}.item .pic{min-height:0}.item{font-size:14px}.item svg{height:100%;min-height:0}}
+#tabs{gap:2px}#tabs button{padding:8px 7px;font-size:clamp(15px,1.4vw,20px);white-space:nowrap}
+@media(max-width:640px){#tabs button{padding:8px 10px;font-size:15px}main{display:block;height:auto;max-height:none}#room{height:min(82vh,680px)}#acts{gap:6px;padding:10px 8px}#acts button{padding:8px 11px;font-size:15px}#closet{overflow:visible;border-left:0;border-top:10px solid var(--wood)}#rail{gap:10px;grid-auto-rows:200px}.item .pic{min-height:0}.item{font-size:14px}.item svg{height:100%;min-height:0}}
 </style>
 <section id="closet" aria-label="Wardrobe">
 <div id="tabs" role="tablist"></div><div id="sw"></div><div id="rail"></div>
@@ -67,37 +67,37 @@ footer{background:var(--wood);color:#f6f1e4;padding:22px max(16px,4vw)}footer p{
 <section id="lookbook"><h2>Lookbook</h2><p>Tap a look to put it on her. Looks you save stay in this browser.</p><div id="looks"></div></section>
 <footer><p>Poci Tea Shop. Stay for tea, try everything on.</p></footer>
 <p id="say" role="status"></p>
-<script src="wardrobe.js?v=10"></script>
+<script src="wardrobe.js?v=11"></script>
 <script>
 {
-const $=s=>document.querySelector(s),cats={top:'Tops and dresses',bottom:'Bottoms',shoes:'Shoes',hair:'Hair'};
+const $=s=>document.querySelector(s),cats={top:'Tops and dresses',bottom:'Bottoms',shoes:'Shoes',hair:'Hair'},tabs={...cats,acc:'Accessories'};
 const ready=[['Garden ribbon',{top:['sun',0],bottom:null,shoes:['slouch',0]}],['Ballet lace',{top:['crop',0],bottom:['laceskirt',0],shoes:['frill',0]}],['Pink nap',{top:['pink',0],bottom:null,shoes:['lacesock',0]}],['Polka walk',{top:['polka',0],bottom:null,shoes:['sneaker',0]}],['White lace',{top:['lace',0],bottom:['denim',0],shoes:['lacesock',0]}],['Cat dress day',{top:['own',0],bottom:null,shoes:['sneaker',0]}],['Crop and denim',{top:['crop',0],bottom:['denim',0],shoes:['sneaker',0]}]];
-let look={...JSON.parse(JSON.stringify(ready[0][1])),hair:['brown',0]},cat='top',past=[],saved=[];
+let look={...JSON.parse(JSON.stringify(ready[0][1])),hair:['bob',0]},cat='top',past=[],saved=[];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const fit=l=>{if(!l||typeof l!=='object')return null;const n={};for(const c in cats)n[c]=Array.isArray(l[c])&&W[c].some(g=>g.id===l[c][0])?[l[c][0],0]:null;if(!Object.values(n).some(Boolean))return null;n.hair||=['brown',0];if(l.glasses===false)n.glasses=false;return n};
-{const s=get('bb-saved',[]);if(Array.isArray(s))saved=s.map(x=>({n:x?.n,look:fit(x?.look)})).filter(x=>x.look);look=fit(get('bb-look3',null))||look}
+const fit=l=>{if(!l||typeof l!=='object')return null;const n={};for(const c in cats)n[c]=Array.isArray(l[c])&&W[c].some(g=>g.id===l[c][0])?[l[c][0],0]:null;if(!Object.values(n).some(Boolean))return null;n.hair||=['bob',0];for(const a in ACC)if(typeof l[a]==='boolean')n[a]=l[a];return n};
+{const s=get('bb-saved',[]);if(Array.isArray(s))saved=s.map(x=>({n:x?.n,look:fit(x?.look)})).filter(x=>x.look);look=fit(get('bb-look4',null))||look}
 const copy=o=>JSON.parse(JSON.stringify(o)),item=(c,id)=>W[c].find(g=>g.id===id);
 function draw(ch){
  $('#doll').innerHTML=dollSVG(look,ch);
- $('#tabs').innerHTML=Object.entries(cats).map(([c,n])=>`<button role="tab" id="tab-${c}" data-c="${c}" aria-selected="${c===cat}">${n}</button>`).join('');
+ $('#tabs').innerHTML=Object.entries(tabs).map(([c,n])=>`<button role="tab" id="tab-${c}" data-c="${c}" aria-selected="${c===cat}">${n}</button>`).join('');
  const on=look[cat],g=on&&item(cat,on[0]);
- $('#sw').innerHTML=!g?'<p>Pick something to wear</p>':g.colors.length<2?`<p>${g.name}</p>`:`<p>${g.name}</p>`+g.colors.map((c,i)=>`<button data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on[1]}"></button>`).join('');
- $('#rail').innerHTML=W[cat].map(g=>{const w=on&&on[0]===g.id;return `<button class="item" data-id="${g.id}" aria-pressed="${!!w}"><span class="pic"><svg viewBox="${g.box}" aria-hidden="true">${garment(cat,g.id,w?on[1]:0)}</svg></span>${g.name}</button>`}).join('')+(cat==='hair'?`<button class="item" data-id="glasses" aria-pressed="${look.glasses!==false}"><span class="pic"><svg viewBox="140 320 540 220" aria-hidden="true">${GLASSES}</svg></span>Silver glasses</button>`:'');
- $('#undo').disabled=!past.length;put('bb-look3',look);
+ $('#sw').innerHTML=cat==='acc'?'<p>Tap to put on or take off</p>':!g?'<p>Pick something to wear</p>':g.colors.length<2?`<p>${g.name}</p>`:`<p>${g.name}</p>`+g.colors.map((c,i)=>`<button data-i="${i}" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on[1]}"></button>`).join('');
+ $('#rail').innerHTML=cat==='acc'?Object.entries(ACC).map(([a,x])=>`<button class="item" data-acc="${a}" aria-pressed="${x.on(look)}"><span class="pic"><svg viewBox="${x.box}" aria-hidden="true">${x.art}</svg></span>${x.name}</button>`).join(''):W[cat].map(g=>{const w=on&&on[0]===g.id;return `<button class="item" data-id="${g.id}" aria-pressed="${!!w}"><span class="pic"><svg viewBox="${g.box}" aria-hidden="true">${garment(cat,g.id,w?on[1]:0)}</svg></span>${g.name}</button>`}).join('');
+ $('#undo').disabled=!past.length;put('bb-look4',look);
 }
 function wear(n,ch){past.push(copy(look));if(past.length>50)past.shift();look=n;draw(ch)}
-function book(){$('#looks').innerHTML=[...ready.map(([n,l])=>({n,l})),...saved.map((s,i)=>({n:'My look '+s.n,l:s.look,i}))].map((x,k)=>`<div class="look"><button class="wear" data-k="${k}"><span class="pic"><svg viewBox="30 0 746 1405" aria-hidden="true">${dollSVG({...x.l,hair:x.l.hair||look.hair,glasses:x.i>=0?x.l.glasses:look.glasses})}</svg></span>${x.n}</button>${x.i>=0?`<button class="del" data-d="${x.i}" aria-label="Remove My look ${+saved[x.i].n}">Remove</button>`:''}</div>`).join('')}
+function book(){$('#looks').innerHTML=[...ready.map(([n,l])=>({n,l})),...saved.map((s,i)=>({n:'My look '+s.n,l:s.look,i}))].map((x,k)=>`<div class="look"><button class="wear" data-k="${k}"><span class="pic"><svg viewBox="30 0 746 1405" aria-hidden="true">${dollSVG({...x.l,hair:x.l.hair||look.hair,...(x.i>=0?{}:{glasses:look.glasses,bows:look.bows})})}</svg></span>${x.n}</button>${x.i>=0?`<button class="del" data-d="${x.i}" aria-label="Remove My look ${+saved[x.i].n}">Remove</button>`:''}</div>`).join('')}
 let tm;const say=t=>{$('#say').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('#say').textContent='',2200)};
 const refocus=s=>$(s)?.focus({preventScroll:true});
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();refocus('#tab-'+cat)}};
-$('#tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=Object.keys(cats);cat=k[(k.indexOf(cat)+d+k.length)%k.length];draw();refocus('#tab-'+cat)}};
+$('#tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=Object.keys(tabs);cat=k[(k.indexOf(cat)+d+k.length)%k.length];draw();refocus('#tab-'+cat)}};
 $('#sw').onclick=e=>{const b=e.target.closest('button');if(b){const n=copy(look);n[cat][1]=+b.dataset.i;wear(n);refocus(`#sw [data-i="${b.dataset.i}"]`)}};
-$('#rail').onclick=e=>{const b=e.target.closest('button');if(b){const n=copy(look),id=b.dataset.id;if(id==='glasses'){if(n.glasses===false)delete n.glasses;else n.glasses=false;wear(n);book();refocus('#rail [data-id="glasses"]');return}n[cat]=look[cat]?.[0]===id&&cat!=='hair'?null:[id,0];wear(n,cat);if(cat==='hair')book();refocus(`#rail [data-id="${id}"]`)}};
+$('#rail').onclick=e=>{const b=e.target.closest('button');if(b){const n=copy(look),id=b.dataset.id,a=b.dataset.acc;if(a){n[a]=!ACC[a].on(look);wear(n);book();refocus(`#rail [data-acc="${a}"]`);return}n[cat]=look[cat]?.[0]===id&&cat!=='hair'?null:[id,0];wear(n,cat);if(cat==='hair')book();refocus(`#rail [data-id="${id}"]`)}};
 $('#undo').onclick=()=>{look=past.pop();draw();book()};
-$('#bare').onclick=()=>wear({top:null,bottom:null,shoes:null,hair:look.hair,glasses:look.glasses});
-$('#mix').onclick=()=>{const n={},r=a=>Math.floor(Math.random()*a.length);for(const c of['top','bottom','shoes']){const g=W[c][r(W[c])];n[c]=[g.id,r(g.colors)]}n.hair=look.hair;n.glasses=look.glasses;if(item('top',n.top[0]).dress)n.bottom=null;wear(n,'all')};
+$('#bare').onclick=()=>wear({top:null,bottom:null,shoes:null,hair:look.hair,glasses:look.glasses,bows:look.bows});
+$('#mix').onclick=()=>{const n={},r=a=>Math.floor(Math.random()*a.length);for(const c of['top','bottom','shoes']){const g=W[c][r(W[c])];n[c]=[g.id,r(g.colors)]}n.hair=look.hair;n.glasses=look.glasses;n.bows=look.bows;if(item('top',n.top[0]).dress)n.bottom=null;wear(n,'all')};
 $('#save').onclick=()=>{saved.push({n:Math.max(0,...saved.map(s=>+s.n||0))+1,look:copy(look)});put('bb-saved',saved);book();say('Saved to your lookbook')};
-$('#looks').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){saved.splice(+b.dataset.d,1);put('bb-saved',saved);book()}else{const k=+b.dataset.k;wear({hair:look.hair,...(k<ready.length?{glasses:look.glasses}:{}),...copy(k<ready.length?ready[k][1]:saved[k-ready.length].look)},'all');$('#room').scrollIntoView({block:'center'})}};
+$('#looks').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){saved.splice(+b.dataset.d,1);put('bb-saved',saved);book()}else{const k=+b.dataset.k;wear({hair:look.hair,...(k<ready.length?{glasses:look.glasses,bows:look.bows}:{}),...copy(k<ready.length?ready[k][1]:saved[k-ready.length].look)},'all');$('#room').scrollIntoView({block:'center'})}};
 draw();book();
 }
 </script></body></html>
